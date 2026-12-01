@@ -44,17 +44,17 @@ The script reads and writes the folder you are in. Running it from the repo root
 No config file in the repo names a host. GitHub's records show two, and both publish when a commit lands on `main`.
 
 - **GitHub Pages** builds branch `main`, folder `/`, to `https://ecrof-media-company.github.io/client-cedric-collins/`. No custom domain is attached. The homepage is the root HTML. The newer site is the `/preview-colors/` path on that same URL.
-- **Vercel** also deploys those `main` commits and marks them Production. Each deploy link is a one-time Vercel URL. This repo has no Preview deploy on record, because past work landed straight on `main`.
+- **Vercel** project `cedric-collins-law` (team `toure815s-projects`) deploys every pull request as a Preview. The Preview link is in the Vercel comment on the PR. Use that link. A merge to `main` also deploys Production on that same project. The stable production domain is not written down in this repo, so do not guess it.
 
 The HTML uses `https://www.cedriccollinslaw.com/` as the canonical site. That domain is not the GitHub Pages domain. A merge does not prove the law firm's public domain changed.
 
-GitHub Pages does not build a preview for a pull request. If Vercel posts a preview link on the PR, use it. If it does not, the local server is the preview. Say which one you used.
+GitHub Pages does not build a preview for a pull request. The Vercel Preview link is the preview you hand to Toure. Also say which folder you changed, so he knows whether he is looking at `/` or `/preview-colors/`.
 
 ## Working rules
 
 1. Work on a branch. Do not commit on `main`.
 2. Open a pull request into `main`.
-3. Put a preview in the PR: the host link if one appears, or the local URL and the folder you changed.
+3. Put the Vercel Preview link from the PR comment in the handoff, and name the folder you changed. Check the page locally first, at a wide width and at about 375px.
 4. Stop there. Toure approves the preview, then someone merges. Nothing reaches `main` without his yes.
 5. Never commit secrets, API keys, form IDs, or `.env` files. Leave `REPLACE_WITH_FORM_ID`, `REPLACE_WITH_NEWSLETTER_FORM_ID`, and `REPLACE_WITH_GHL_WEBHOOK_URL` as placeholders until Toure supplies the real value.
 6. Never ask Cedric, or anyone at the firm, for a password, a hosting login, a form key, or an API key. Ask Toure.
@@ -77,10 +77,10 @@ GitHub Pages does not build a preview for a pull request. If Vercel posts a prev
 
 1. Branch off `main` and edit only the folder the task names.
 2. Serve the repo and click through the changed page on a wide screen and at about 375px wide.
-3. Push the branch and open a pull request to `main`. Say what changed, which folder, and how to preview it.
+3. Push the branch and open a pull request to `main`. Say what changed, which folder, and paste the Vercel Preview link from the PR comment.
 4. Send the PR link to Toure and stop. He signs off on the preview before anyone merges.
 5. After the merge, GitHub Pages and Vercel both update from `main`. Root files are the homepage. `preview-colors` stays at `/preview-colors/` unless Toure asks to swap them.
 
 ## Ask Toure before you guess
 
-The files do not say which host the client should see, what the stable Vercel domain is, whether `www.cedriccollinslaw.com` points at either host, which folder new work should use, or when the form placeholders and `noindex` tags should change.
+The files do not say which host the client should see, what the stable Vercel production domain is, whether `www.cedriccollinslaw.com` points at either host, which folder new work should use, or when the form placeholders and `noindex` tags should change. Pull request previews are settled: Vercel posts one on project `cedric-collins-law`.
